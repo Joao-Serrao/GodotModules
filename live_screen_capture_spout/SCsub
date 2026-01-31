@@ -1,0 +1,22 @@
+Import("env")
+
+# Add all source files in the module
+env.add_source_files(env.modules_sources, "*.cpp")
+
+# Include paths for SpoutDX headers
+env.AppendUnique(CPPPATH=[
+    r"E:/SPOUT-2007/Spout-SDK-binaries/Libs_2-007-017/include"
+])
+
+# Library path for SpoutDX.lib
+env.AppendUnique(LIBPATH=[
+    r"E:/SPOUT-2007/Spout-SDK-binaries/Libs_2-007-017/MD/lib"  # adjust to MT if needed
+])
+
+# Link flags for Windows
+if env["platform"] == "windows":
+    env.AppendUnique(LINKFLAGS=[
+        "d3d11.lib",
+        "dxgi.lib",
+        "SpoutDX.lib"   # your SpoutDX library
+    ])

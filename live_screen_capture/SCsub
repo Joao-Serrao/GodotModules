@@ -1,0 +1,9 @@
+Import("env")
+
+env.add_source_files(env.modules_sources, "*.cpp")
+
+if env["platform"] == "windows":
+    env.AppendUnique(LINKFLAGS=[
+        "d3d11.lib",
+        "dxgi.lib"
+    ])
